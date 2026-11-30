@@ -18,7 +18,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**10,000+ Filtered E-Commerce Reviews -> LDA & TextRank Graph -> Word2Vec/SBERT + Sentiment Weighting -> SWARA–TOPSIS Ranker -> Deviation ($\bar{D}$) & Spearman ($\rho$) Validation**
+**10,000+ Filtered E-Commerce Reviews -> LDA & TextRank Graph -> Word2Vec/SBERT + Sentiment Weighting -> SWARA–TOPSIS Ranker -> Deviation (D̄) & Spearman (ρ) Validation**
 
 <h4>
   <a href="https://your-live-demo.onrender.com/">View Live Deployment</a>
@@ -46,7 +46,7 @@ An end-to-end **NLP and Multi-Criteria Decision-Making (MCDM)** platform reprodu
 3. [Architecture](#architecture)
 4. [Experiment & Pipeline Lifecycle](#experiment--pipeline-lifecycle)
 5. [Experimental Benchmarks & Ablation Study](#experimental-benchmarks--ablation-study)
-6. [Documentation and Resources](#documentation-and-resources)
+6. [Research Report & Documentation Artifacts](#research-report--documentation-artifacts)
 7. [Tech Stack](#tech-stack)
 8. [Project Structure](#project-structure)
 9. [Quick Start (Local)](#quick-start-local)
@@ -66,7 +66,7 @@ An end-to-end **NLP and Multi-Criteria Decision-Making (MCDM)** platform reprodu
 **The Hybrid NLP + MCDM Solution:**
 1. **Noise Filtering & Topic Discovery (`LDA + TextRank`):** Cleans 10,000+ raw e-commerce reviews (removing default praise, single-word repetitions, and ultra-short comments), discovers latent criteria via **LDA**, and extracts context-aware key factor weights using a co-occurrence **TextRank** graph.
 2. **Semantic & Sentiment Weighting (`Word2Vec / SBERT`):** Maps extracted key factors onto product evaluation criteria using **200d Word2Vec** and **Sentence-BERT (SBERT)** cosine similarity, extended with **aspect-level sentiment polarity** to amplify complaint-heavy criteria.
-3. **Objective Ranking & Validation (`SWARA–TOPSIS`):** Ranks competing product alternatives via Euclidean closeness to Positive/Negative Ideal Solutions (**TOPSIS**) and quantifies ranking discrimination and stability using **Deviation Analysis ($\bar{D}$)** and **Spearman Rank Correlation ($\rho$)**.
+3. **Objective Ranking & Validation (`SWARA–TOPSIS`):** Ranks competing product alternatives via Euclidean closeness to Positive/Negative Ideal Solutions (**TOPSIS**) and quantifies ranking discrimination and stability using **Deviation Analysis** ($\bar{D}$) and **Spearman Rank Correlation** ($\rho$).
 
 ---
 
@@ -74,10 +74,10 @@ An end-to-end **NLP and Multi-Criteria Decision-Making (MCDM)** platform reprodu
 
 | Feature | Description | Report Reference |
 |---|---|---|
-| **Review Ingestion & Cleaner** | Filters invalid, repetitive, and $<5$-char reviews across 10,000+ e-commerce comments | [`Design_Doc.pdf §2`](./docs/Design_Doc.pdf) |
+| **Review Ingestion & Cleaner** | Filters invalid, repetitive, and $< 5$-char reviews across 10,000+ e-commerce comments | [`Design_Doc.pdf §2`](./docs/Design_Doc.pdf) |
 | **LDA Topic Modeling** | Unsupervised Dirichlet topic extraction grouping consumer vocabulary into evaluation criteria | [`Research_Report.pdf §3.1`](./docs/Research_Report.pdf) |
 | **TextRank Co-occurrence Graph** | PageRank-based word network ($d = 0.85$) capturing contextual key-factor importance | [`Design_Doc.pdf §3.2`](./docs/Design_Doc.pdf) |
-| **Word2Vec & SBERT Similarity** | Maps top-$k$ key factors to criteria via 200d Word2Vec and contextual SBERT cosine similarity | [`Research_Report.pdf §3.3`](./docs/Research_Report.pdf) |
+| **Word2Vec & SBERT Similarity** | Maps top $k$ key factors to criteria via 200d Word2Vec and contextual SBERT cosine similarity | [`Research_Report.pdf §3.3`](./docs/Research_Report.pdf) |
 | **Sentiment Polarity Extension** | Modulates factor weights by aspect-level complaint polarity (resolving paper limitation) | [`Research_Report.pdf §4.2`](./docs/Research_Report.pdf) |
 | **SWARA & TOPSIS Ranker** | Computes subjective expert weights (SWARA) vs. review-driven weights via Euclidean TOPSIS | [`Design_Doc.pdf §3.4`](./docs/Design_Doc.pdf) |
 | **Statistical Validation** | Automated Deviation ($\bar{D}$) charts and Spearman rank correlation ($\rho$) heatmaps | [`Research_Report.pdf §5`](./docs/Research_Report.pdf) |
@@ -189,7 +189,7 @@ Comparative evaluation across four decision methodologies (replicating Experimen
 | **Baseline 3 (Paper Core)** | TextRank + Cosine Sim | Word2Vec (200d) | No | `0.3165` | `0.80` | [Report §4.3](./docs/Research_Report.pdf) |
 | **Proposed Extension** | TextRank + Aspect Sentiment | SBERT (`all-MiniLM`) | **Yes (Neg-boosted)** | **`0.3620`** | **`0.68`** | [Report §4.4](./docs/Research_Report.pdf) |
 
-> *Higher Mean Deviation ($\bar{D}$) indicates stronger discrimination power between competing product alternatives, preventing clustered/ambiguous rankings.*
+> Higher Mean Deviation ($\bar{D}$) indicates stronger discrimination power between competing product alternatives, preventing clustered/ambiguous rankings.
 
 ---
 
@@ -224,7 +224,7 @@ The complete documentation for this project, including the motivational research
 ## Project Structure
 
 ```text
-review-to-ranking-engine/
+Review_to_ranking_decision_engine/
 ├── data/
 │   ├── sample_reviews.csv          # Filtered e-commerce product reviews dataset
 │   └── expert_swara_weights.json   # Subjective expert baseline weights (Exp 2)
@@ -258,8 +258,8 @@ review-to-ranking-engine/
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/itsmeharshkumarsingh/review-to-ranking-engine.git](https://github.com/itsmeharshkumarsingh/review-to-ranking-engine.git)
-cd review-to-ranking-engine
+git clone [https://github.com/itsmeharshkumarsingh/Review_to_ranking_decision_engine.git](https://github.com/itsmeharshkumarsingh/Review_to_ranking_decision_engine.git)
+cd Review_to_ranking_decision_engine
 
 # 2. Configure environment variables
 cp .env.example .env
@@ -325,7 +325,7 @@ Create a `.env` file in the root directory before launching:
 
 ## Roadmap
 
-- [x] Review noise filtering pipeline (invalid, repetitive, and $<5$-char comments)
+- [x] Review noise filtering pipeline (invalid, repetitive, and $< 5$-char comments)
 - [x] NetworkX TextRank co-occurrence graph + Gensim LDA / 200d Word2Vec weighting
 - [x] Aspect-level sentiment polarity & SBERT contextual embedding extension
 - [x] SWARA–TOPSIS multi-criteria ranker with Deviation ($\bar{D}$) and Spearman ($\rho$) evaluation
