@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  nlp-engine:
+    build: ./nlp-engine-python
+    container_name: review_nlp_engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - EMBEDDING_MODEL=word2vec
+      - TEXTRANK_DAMPING=0.85
+
+  frontend:
+    build: ./frontend
+    container_name: review_ranking_ui
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - API_URL=http://nlp-engine:8000
+    depends_on:
+      - nlp-engine

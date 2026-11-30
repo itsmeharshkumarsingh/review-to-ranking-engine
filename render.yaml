@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: review-nlp-engine
+    runtime: docker
+    dockerfilePath: ./nlp-engine-python/Dockerfile
+    dockerContext: ./nlp-engine-python
+    plan: free
+
+  - type: web
+    name: review-ranking-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: free
+    envVars:
+      - key: API_URL
+        fromService:
+          type: web
+          name: review-nlp-engine
+          property: hostport

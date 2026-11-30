@@ -1,0 +1,17 @@
+{
+  "criteria": ["Price", "Cooling", "Noise", "Service"],
+  "criteria_seeds": {
+    "Price": ["price", "affordable", "budget", "value", "high", "energy", "power"],
+    "Cooling": ["cooling", "fresh", "freezer", "ice", "vegetables", "fast"],
+    "Noise": ["noise", "noisy", "quiet", "humming", "loud", "compressor", "motor"],
+    "Service": ["delivery", "service", "installation", "warranty", "technician", "delayed"]
+  },
+  "expert_swara_weights": [0.30, 0.35, 0.20, 0.15],
+  "benefit_mask": [false, true, false, true],
+  "alternatives": ["P1 (AlphaCool)", "P2 (FrostPro)", "P3 (EcoChill)"],
+  "decision_matrix": [
+    [450.0, 9.1, 36.0, 7.2],
+    [540.0, 8.2, 44.0, 8.9],
+    [380.0, 8.0, 46.0, 7.8]
+  ]
+}
