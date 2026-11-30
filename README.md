@@ -6,6 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Deployment-Render-46E3B7?style=flat&logo=render&logoColor=white)](https://your-live-demo.onrender.com/)
 [![Research Report](https://img.shields.io/badge/Research_Report-PDF_&_Docs-2B579A?style=flat&logo=googlescholar&logoColor=white)](./docs/Research_Report.pdf)
+[![Project Resources](https://img.shields.io/badge/Google_Drive-Project_Resources-4285F4?style=flat&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1uRjvpvdad97Az9b_iSlJ3wZ6OCuDfDge)
 [![Video Walkthrough](https://img.shields.io/badge/Demo-Watch_Walkthrough-FF0000?style=flat&logo=youtube&logoColor=white)](./docs/Work_Demo.mp4)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -23,6 +24,8 @@
   <a href="https://your-live-demo.onrender.com/">View Live Deployment</a>
   <span> · </span>
   <a href="./docs/Research_Report.pdf">📄 Read Research Report</a>
+  <span> · </span>
+  <a href="https://drive.google.com/drive/folders/1uRjvpvdad97Az9b_iSlJ3wZ6OCuDfDge">📂 Project Resources (Drive)</a>
   <span> · </span>
   <a href="./docs/Work_Demo.mp4">🎬 Watch Demo</a>
   <span> · </span>
@@ -43,7 +46,7 @@ An end-to-end **NLP and Multi-Criteria Decision-Making (MCDM)** platform reprodu
 3. [Architecture](#architecture)
 4. [Experiment & Pipeline Lifecycle](#experiment--pipeline-lifecycle)
 5. [Experimental Benchmarks & Ablation Study](#experimental-benchmarks--ablation-study)
-6. [Research Report & Documentation Artifacts](#research-report--documentation-artifacts)
+6. [Documentation and Resources](#documentation-and-resources)
 7. [Tech Stack](#tech-stack)
 8. [Project Structure](#project-structure)
 9. [Quick Start (Local)](#quick-start-local)
@@ -192,7 +195,9 @@ Comparative evaluation across four decision methodologies (replicating Experimen
 
 ## Research Report & Documentation Artifacts
 
-All methodology derivations, architecture diagrams, ablation tables, and walkthrough recordings are packaged in [`/docs`](./docs) (and mirrored in the shared Google Drive folder):
+The complete documentation for this project, including the motivational research paper, system design specification, architecture diagram, and demonstration video, is available in [`/docs`](./docs) and at the following link:
+
+[Project Resources on Google Drive](https://drive.google.com/drive/folders/1uRjvpvdad97Az9b_iSlJ3wZ6OCuDfDge)
 
 | Artifact | Format | Contents |
 |---|---|---|
