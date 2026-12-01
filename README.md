@@ -4,7 +4,7 @@
 
 ### Applied NLP & Multi-Criteria Decision Optimization: **LDA + TextRank Graph Mining + Word2Vec/SBERT + Sentiment-Aware SWARA–TOPSIS**
 
-[![Live Demo](https://img.shields.io/badge/Live_Deployment-Render-46E3B7?style=flat&logo=render&logoColor=white)](https://your-live-demo.onrender.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Deployment-Render-46E3B7?style=flat&logo=render&logoColor=white)](https://review-ranking-frontend.onrender.com/)
 [![Research Report](https://img.shields.io/badge/Research_Report-PDF_&_Docs-2B579A?style=flat&logo=googlescholar&logoColor=white)](./docs/Research_Report.pdf)
 [![Project Resources](https://img.shields.io/badge/Google_Drive-Project_Resources-4285F4?style=flat&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1uRjvpvdad97Az9b_iSlJ3wZ6OCuDfDge)
 [![Video Walkthrough](https://img.shields.io/badge/Demo-Watch_Walkthrough-FF0000?style=flat&logo=youtube&logoColor=white)](./docs/Work_Demo.mp4)
