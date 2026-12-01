@@ -21,7 +21,7 @@
 **10,000+ Filtered E-Commerce Reviews -> LDA & TextRank Graph -> Word2Vec/SBERT + Sentiment Weighting -> SWARA–TOPSIS Ranker -> Deviation (D̄) & Spearman (ρ) Validation**
 
 <h4>
-  <a href="https://your-live-demo.onrender.com/">View Live Deployment</a>
+  <a href="https://review-ranking-frontend.onrender.com/">View Live Deployment</a>
   <span> · </span>
   <a href="./docs/Research_Report.pdf">📄 Read Research Report</a>
   <span> · </span>
