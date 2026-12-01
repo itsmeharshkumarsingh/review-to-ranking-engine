@@ -19,7 +19,4 @@ services:
     plan: free
     envVars:
       - key: API_URL
-        fromService:
-          type: web
-          name: review-nlp-engine
-          property: host
+        value: https://review-nlp-engine.onrender.com
