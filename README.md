@@ -7,7 +7,7 @@
 [![Live Demo](https://img.shields.io/badge/Live_Deployment-Render-46E3B7?style=flat&logo=render&logoColor=white)](https://review-ranking-frontend.onrender.com/)
 [![Research Report](https://img.shields.io/badge/Research_Report-PDF_&_Docs-2B579A?style=flat&logo=googlescholar&logoColor=white)](./docs/Research_Report.pdf)
 [![Project Resources](https://img.shields.io/badge/Google_Drive-Project_Resources-4285F4?style=flat&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1uRjvpvdad97Az9b_iSlJ3wZ6OCuDfDge)
-[![Video Walkthrough](https://img.shields.io/badge/Demo-Watch_Walkthrough-FF0000?style=flat&logo=youtube&logoColor=white)](./docs/Work_Demo.mp4)
+[![Video Walkthrough](https://img.shields.io/badge/Demo-Watch_Walkthrough-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/sRNtAIiSC5g?si=MHuQ6_-krCbF-xJ6)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![NetworkX](https://img.shields.io/badge/NetworkX-TextRank_Graph-4B8BBE?logo=python&logoColor=white)](https://networkx.org/)
@@ -27,7 +27,7 @@
   <span> · </span>
   <a href="https://drive.google.com/drive/folders/1uRjvpvdad97Az9b_iSlJ3wZ6OCuDfDge">📂 Project Resources (Drive)</a>
   <span> · </span>
-  <a href="./docs/Work_Demo.mp4">🎬 Watch Demo</a>
+  <a href="https://youtu.be/sRNtAIiSC5g?si=MHuQ6_-krCbF-xJ6">🎬 Watch Demo</a>
   <span> · </span>
   <a href="#quick-start-local">Quick Start</a>
   <span> · </span>
@@ -81,7 +81,7 @@ An end-to-end **NLP and Multi-Criteria Decision-Making (MCDM)** platform reprodu
 | **Sentiment Polarity Extension** | Modulates factor weights by aspect-level complaint polarity (resolving paper limitation) | [`Research_Report.pdf §4.2`](./docs/Research_Report.pdf) |
 | **SWARA & TOPSIS Ranker** | Computes subjective expert weights (SWARA) vs. review-driven weights via Euclidean TOPSIS | [`Design_Doc.pdf §3.4`](./docs/Design_Doc.pdf) |
 | **Statistical Validation** | Automated Deviation ($\bar{D}$) charts and Spearman rank correlation ($\rho$) heatmaps | [`Research_Report.pdf §5`](./docs/Research_Report.pdf) |
-| **Streamlit Analytics UI** | Interactive dashboard to upload review CSVs, run ablations, and inspect rank flips | [`Work_Demo.mp4`](./docs/Work_Demo.mp4) |
+| **Streamlit Analytics UI** | Interactive dashboard to upload review CSVs, run ablations, and inspect rank flips | [`Work_Demo.mp4`](https://youtu.be/sRNtAIiSC5g?si=MHuQ6_-krCbF-xJ6) |
 
 ---
 
@@ -150,7 +150,7 @@ sequenceDiagram
     participant MCDM as SWARA-TOPSIS & SciPy
 
     U->>ST: Upload review dataset & select baseline configuration
-    ST->>API: POST /api/v1/analyze (reviews, criteria_seeds, decision_matrix)
+    ST->>API: POST /analyze (reviews, criteria_seeds, decision_matrix)
     API->>NLP: Clean text, build co-occurrence graph & compute TextRank weights
     NLP->>NLP: Compute Word2Vec / SBERT cosine similarity & sentiment multipliers
     NLP-->>API: Return normalized criterion weights w_j
@@ -165,7 +165,7 @@ sequenceDiagram
 <summary>Text version</summary>
 
 ```text
-User / Researcher -> POST /api/v1/analyze
+User / Researcher -> POST /analyze
   │
   ├─ 1. Preprocessing: Filters default reviews, repeated single words, and <5-char comments
   ├─ 2. Topic & Factor Extraction: Runs LDA + NetworkX TextRank (damping = 0.85)
@@ -204,7 +204,7 @@ The complete documentation for this project, including the motivational research
 | [`Design_Doc.pdf`](./docs/Design_Doc.pdf) | PDF | Problem formulation, preprocessing filters, and step-by-step equations (Eqs. 1–14) |
 | [`Research_Report.pdf`](./docs/Research_Report.pdf) | PDF | Full empirical study, baseline comparisons, deviation plots, and Spearman heatmaps |
 | [`Architecture_Diagram.png`](./docs/Architecture_Diagram.png) | PNG | High-resolution end-to-end NLP & MCDM system pipeline diagram |
-| [`Work_Demo.mp4`](./docs/Work_Demo.mp4) | MP4 | Screen walkthrough running the Python pipeline and Streamlit comparison dashboard |
+| [`Work_Demo.mp4`](https://youtu.be/sRNtAIiSC5g?si=MHuQ6_-krCbF-xJ6) | MP4 | Screen walkthrough running the Python pipeline and Streamlit comparison dashboard |
 
 ---
 
@@ -342,7 +342,7 @@ Create a `.env` file in the root directory before launching:
 | `ModuleNotFoundError: sentence_transformers` | Run `pip install -r nlp-engine-python/requirements.txt` inside your virtual environment |
 | Word2Vec `KeyError` on criterion seed words | Ensure seed words appear at least `min_count` times in the corpus or switch to SBERT mode |
 | Streamlit cannot reach FastAPI in Docker | Verify `API_URL=http://nlp-engine:8000` in `docker-compose.yml` and both containers are up |
-| Slow first run with SBERT | Initial run downloads `all-MiniLM-L6-v2` (~80MB); subsequent runs load from local cache |
+| SBERT fallback warning on Render live demo | Render's free tier enforces a 512 MB container RAM cap; the UI automatically falls back to `word2vec` in cloud mode—run locally via Docker Compose for full PyTorch SBERT inference |
 
 ---
 
