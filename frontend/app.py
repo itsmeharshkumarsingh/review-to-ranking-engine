@@ -92,4 +92,41 @@ if run_single:
         w_df = pd.DataFrame(
             {"Criterion": list(data["criterion_weights"].keys()), "Weight": list(data["criterion_weights"].values())}
         )
-        st.plotly_chart(px.bar(w_df, x="Criterion", y="Weight", text_auto=".3f"), use_container_
+        st.plotly_chart(px.bar(w_df, x="Criterion", y="Weight", text_auto=".3f"), use_container_width=True)
+        with c2:
+        st.subheader("TOPSIS Ranking Comparison")
+        rank_df = pd.DataFrame({
+            "Alternative": config["alternatives"],
+            "Expert Score": data["expert_topsis"]["scores"],
+            "Expert Rank": data["expert_topsis"]["ranks"],
+            "Review Score": data["review_topsis"]["scores"],
+            "Review Rank": data["review_topsis"]["ranks"],
+        })
+        st.dataframe(rank_df, use_container_width=True)
+
+if run_ablation:
+    with st.spinner("Running 4-way baseline comparison..."):
+        try:
+            resp = requests.post(f"{API_URL}/compare-baselines", json=payload, timeout=180)
+            resp.raise_for_status()
+            baselines = resp.json()["baselines"]
+        except requests.RequestException as exc:
+            st.error(f"Backend request failed: {exc}")
+            st.stop()
+
+    summary_rows = []
+    for name, res in baselines.items():
+        summary_rows.append({
+            "Model": name,
+            "Mean Deviation (D̄)": round(res["metrics"]["mean_deviation"], 4),
+            "Spearman ρ vs Expert": round(res["metrics"]["spearman_rho"], 4),
+            "Top Ranked": config["alternatives"][res["ranks"].index(1)],
+        })
+
+    st.subheader("Ablation Benchmark Table")
+    summary_df = pd.DataFrame(summary_rows)
+    st.dataframe(summary_df, use_container_width=True)
+    st.plotly_chart(
+        px.bar(summary_df, x="Model", y="Mean Deviation (D̄)", title="Ranking Discrimination Power (Higher is Better)"),
+        use_container_width=True,
+    )
