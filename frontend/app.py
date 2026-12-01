@@ -93,7 +93,7 @@ if run_single:
             {"Criterion": list(data["criterion_weights"].keys()), "Weight": list(data["criterion_weights"].values())}
         )
         st.plotly_chart(px.bar(w_df, x="Criterion", y="Weight", text_auto=".3f"), use_container_width=True)
-        with c2:
+    with c2:
         st.subheader("TOPSIS Ranking Comparison")
         rank_df = pd.DataFrame({
             "Alternative": config["alternatives"],
