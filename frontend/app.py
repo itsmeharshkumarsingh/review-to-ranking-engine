@@ -7,7 +7,8 @@ import plotly.express as px
 import requests
 import streamlit as st
 
-API_URL = os.getenv("API_URL", "http://localhost:8000")
+_raw_api_url = os.getenv("API_URL", "http://localhost:8000").strip().rstrip("/")
+API_URL = _raw_api_url if _raw_api_url.startswith(("http://", "https://")) else f"https://{_raw_api_url}"
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 st.set_page_config(page_title="Review-to-Ranking Decision Engine", layout="wide")
@@ -30,6 +31,10 @@ elif default_csv.exists():
     df_reviews = pd.read_csv(default_csv)
 else:
     df_reviews = pd.DataFrame({"review_text": ["Cooling is fast and quiet.", "Delivery was delayed and noisy."]})
+
+if "review_text" not in df_reviews.columns:
+    st.error("Uploaded CSV must contain a 'review_text' column.")
+    st.stop()
 
 if default_json.exists():
     config = json.loads(default_json.read_text(encoding="utf-8"))
@@ -67,10 +72,14 @@ payload = {
 }
 
 if run_single:
-    with st.spinner("Running NLP & TOPSIS pipeline..."):
-        resp = requests.post(f"{API_URL}/analyze", json=payload, timeout=120)
-        resp.raise_for_status()
-        data = resp.json()
+    with st.spinner("Running NLP & TOPSIS pipeline (may take ~50s if backend is waking up)..."):
+        try:
+            resp = requests.post(f"{API_URL}/analyze", json=payload, timeout=120)
+            resp.raise_for_status()
+            data = resp.json()
+        except requests.RequestException as exc:
+            st.error(f"Backend request failed: {exc}")
+            st.stop()
 
     m1, m2, m3 = st.columns(3)
     m1.metric("Filtered Reviews", data["filtered_review_count"])
@@ -83,37 +92,4 @@ if run_single:
         w_df = pd.DataFrame(
             {"Criterion": list(data["criterion_weights"].keys()), "Weight": list(data["criterion_weights"].values())}
         )
-        st.plotly_chart(px.bar(w_df, x="Criterion", y="Weight", text_auto=".3f"), use_container_width=True)
-    with c2:
-        st.subheader("TOPSIS Ranking Comparison")
-        rank_df = pd.DataFrame({
-            "Alternative": config["alternatives"],
-            "Expert Score": data["expert_topsis"]["scores"],
-            "Expert Rank": data["expert_topsis"]["ranks"],
-            "Review Score": data["review_topsis"]["scores"],
-            "Review Rank": data["review_topsis"]["ranks"],
-        })
-        st.dataframe(rank_df, use_container_width=True)
-
-if run_ablation:
-    with st.spinner("Running 4-way baseline comparison..."):
-        resp = requests.post(f"{API_URL}/compare-baselines", json=payload, timeout=180)
-        resp.raise_for_status()
-        baselines = resp.json()["baselines"]
-
-    summary_rows = []
-    for name, res in baselines.items():
-        summary_rows.append({
-            "Model": name,
-            "Mean Deviation (D̄)": round(res["metrics"]["mean_deviation"], 4),
-            "Spearman ρ vs Expert": round(res["metrics"]["spearman_rho"], 4),
-            "Top Ranked": config["alternatives"][res["ranks"].index(1)],
-        })
-
-    st.subheader("Ablation Benchmark Table")
-    summary_df = pd.DataFrame(summary_rows)
-    st.dataframe(summary_df, use_container_width=True)
-    st.plotly_chart(
-        px.bar(summary_df, x="Model", y="Mean Deviation (D̄)", title="Ranking Discrimination Power (Higher is Better)"),
-        use_container_width=True,
-    )
+        st.plotly_chart(px.bar(w_df, x="Criterion", y="Weight", text_auto=".3f"), use_container_

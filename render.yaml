@@ -5,6 +5,11 @@ services:
     dockerfilePath: ./nlp-engine-python/Dockerfile
     dockerContext: ./nlp-engine-python
     plan: free
+    envVars:
+      - key: EMBEDDING_MODEL
+        value: word2vec
+      - key: TEXTRANK_DAMPING
+        value: "0.85"
 
   - type: web
     name: review-ranking-frontend
@@ -17,4 +22,4 @@ services:
         fromService:
           type: web
           name: review-nlp-engine
-          property: hostport
+          property: host
