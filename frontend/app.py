@@ -17,7 +17,16 @@ st.caption("Applied NLP (LDA, TextRank, Word2Vec/SBERT, Aspect Sentiment) + SWAR
 
 # Sidebar Controls
 st.sidebar.header("Configuration")
-embedding_backend = st.sidebar.selectbox("Embedding Backend", ["word2vec", "sbert"], index=0)
+embedding_backend = st.sidebar.selectbox(
+    "Embedding Backend",
+    ["word2vec", "sbert"],
+    index=0,
+    help="Cloud free tier (512 MB RAM) runs Word2Vec. Run locally via Docker for PyTorch SBERT.",
+)
+if embedding_backend == "sbert" and "onrender.com" in API_URL:
+    st.sidebar.warning("SBERT exceeds Render's 512 MB free-tier RAM limit. Falling back to Word2Vec on cloud demo.")
+    embedding_backend = "word2vec"
+
 use_sentiment = st.sidebar.checkbox("Enable Aspect-Level Sentiment Polarity", value=True)
 uploaded_file = st.sidebar.file_uploader("Upload Reviews CSV (column: review_text)", type=["csv"])
 
